@@ -1,0 +1,45 @@
+# PostgreSQL 설정 파일
+# Rails가 데이터베이스에 연결하는 방법을 정의함
+
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+# 개발 환경 (로컬에서 작업할 때)
+development:
+  <<: *default
+  database: shop_development
+  username: postgres
+  password: <%= ENV["POSTGRES_PASSWORD"] %>
+  host: localhost
+  port: 5432
+
+# 테스트 환경 (테스트 실행할 때)
+test:
+  <<: *default
+  database: shop_test
+  username: postgres
+  password: <%= ENV["POSTGRES_PASSWORD"] %>
+  host: localhost
+  port: 5432
+
+# 프로덕션 환경 (실제 서비스할 때)
+production:
+  primary: &primary_production
+    <<: *default
+    database: shop_production
+    username: shop
+    password: <%= ENV["SHOP_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: shop_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: shop_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: shop_production_cable
+    migrations_paths: db/cable_migrate

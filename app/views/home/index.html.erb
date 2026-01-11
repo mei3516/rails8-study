@@ -1,0 +1,126 @@
+<%#
+  Rails 8 Study - Index Page
+  이 파일: app/views/home/index.html.erb
+
+  헤더/푸터는 layouts/application.html.erb에 있음
+%>
+
+<%# 히어로 섹션 + 미니 시계 %>
+<section class="hero-with-clock">
+  <div class="hero">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span>Rails 8 System Online</span>
+    </div>
+    <h1 class="hero-title">Rails 8 Study</h1>
+    <p class="hero-subtitle">Learning Ruby on Rails 8 Step by Step</p>
+  </div>
+
+  <%# 미니 시계 (우측 상단) %>
+  <div class="mini-clock-card">
+    <div class="mini-clock-header">
+      <span class="card-title">System Time</span>
+    </div>
+    <div id="clock" class="mini-clock-time">00:00:00</div>
+    <div id="date" class="mini-clock-date">0000-00-00</div>
+  </div>
+</section>
+
+<%# 시스템 정보 %>
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">System Info</span>
+  </div>
+  <div class="info-grid">
+    <div class="info-item">
+      <div class="info-label">Rails</div>
+      <div class="info-value"><%= Rails.version %></div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Ruby</div>
+      <div class="info-value"><%= RUBY_VERSION %></div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Database</div>
+      <div class="info-value">PostgreSQL</div>
+    </div>
+  </div>
+</div>
+
+<%# 요청 흐름 설명 %>
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Request Flow</span>
+  </div>
+  <div class="code-block">
+    <div class="code-line"><span class="code-number">1</span><span class="code-content">Browser <span class="code-highlight">></span> <span class="code-highlight">http://localhost:3000/</span></span></div>
+    <div class="code-line"><span class="code-number">2</span><span class="code-content">Router  <span class="code-highlight">></span> <span class="code-string">config/routes.rb</span></span></div>
+    <div class="code-line"><span class="code-number">3</span><span class="code-content">Controller <span class="code-highlight">></span> <span class="code-string">home_controller.rb#index</span></span></div>
+    <div class="code-line"><span class="code-number">4</span><span class="code-content">View <span class="code-highlight">></span> <span class="code-string">views/home/index.html.erb</span></span></div>
+    <div class="code-line"><span class="code-number">5</span><span class="code-content">Response <span class="code-highlight">></span> <span class="code-highlight">HTML Rendered</span></span></div>
+  </div>
+</div>
+
+<%# 파일 구조 %>
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Project Structure (Files Used)</span>
+  </div>
+  <div class="code-block">
+    <div class="code-line"><span class="code-content"><span class="code-highlight">app/</span> <span class="code-comment"># 애플리케이션 핵심 코드 폴더</span></span></div>
+    <div class="code-line"><span class="code-content"></span></div>
+    <div class="code-line"><span class="code-content"><span class="code-highlight">app/controllers/</span> <span class="code-comment"># 요청을 받아 처리하는 컨트롤러 폴더</span></span></div>
+    <div class="code-line"><span class="code-content">├── application_controller.rb <span class="code-comment"># 모든 컨트롤러가 상속받는 부모 클래스</span></span></div>
+    <div class="code-line"><span class="code-content">└── home_controller.rb <span class="code-comment"># / 요청시 index 액션 실행</span></span></div>
+    <div class="code-line"><span class="code-content"></span></div>
+    <div class="code-line"><span class="code-content"><span class="code-highlight">app/views/</span> <span class="code-comment"># HTML 템플릿 파일 폴더</span></span></div>
+    <div class="code-line"><span class="code-content"></span></div>
+    <div class="code-line"><span class="code-content"><span class="code-highlight">app/views/layouts/</span> <span class="code-comment"># 모든 페이지 공통 레이아웃 폴더</span></span></div>
+    <div class="code-line"><span class="code-content">└── <span class="code-string">[공통]</span> application.html.erb <span class="code-comment"># 전체 HTML 구조</span></span></div>
+    <div class="code-line"><span class="code-content">    ├── <span class="code-string">[헤더]</span> <span class="code-comment"># 로고 + 테마 토글 버튼</span></span></div>
+    <div class="code-line"><span class="code-content">    ├── <span class="code-string">[컨텐츠]</span> yield <span class="code-comment"># 페이지별 내용이 여기에 삽입됨</span></span></div>
+    <div class="code-line"><span class="code-content">    ├── <span class="code-string">[푸터]</span> <span class="code-comment"># 하단 정보</span></span></div>
+    <div class="code-line"><span class="code-content">    └── <span class="code-string">[테마JS]</span> <span class="code-comment"># 다크/라이트 모드 전환 스크립트</span></span></div>
+    <div class="code-line"><span class="code-content"></span></div>
+    <div class="code-line"><span class="code-content"><span class="code-highlight">app/views/home/</span> <span class="code-comment"># HomeController 전용 뷰 폴더</span></span></div>
+    <div class="code-line"><span class="code-content">└── <span class="code-string">[컨텐츠]</span> index.html.erb <span class="code-comment"># 이 페이지 본문 (위 yield에 들어감)</span></span></div>
+    <div class="code-line"><span class="code-content"></span></div>
+    <div class="code-line"><span class="code-content"><span class="code-highlight">app/assets/</span> <span class="code-comment"># 정적 파일 폴더 (CSS, JS, 이미지)</span></span></div>
+    <div class="code-line"><span class="code-content"></span></div>
+    <div class="code-line"><span class="code-content"><span class="code-highlight">app/assets/stylesheets/</span> <span class="code-comment"># CSS 파일 보관 폴더</span></span></div>
+    <div class="code-line"><span class="code-content">├── application.css <span class="code-comment"># CSS 진입점 (다른 CSS 불러옴)</span></span></div>
+    <div class="code-line"><span class="code-content">└── cyberpunk.css <span class="code-comment"># 커스텀 테마 스타일</span></span></div>
+    <div class="code-line"><span class="code-content"></span></div>
+    <div class="code-line"><span class="code-content"><span class="code-highlight">config/</span> <span class="code-comment"># 앱 설정 파일 폴더</span></span></div>
+    <div class="code-line"><span class="code-content">├── routes.rb <span class="code-comment"># URL과 컨트롤러 연결 (root "/" → home#index)</span></span></div>
+    <div class="code-line"><span class="code-content">├── database.yml <span class="code-comment"># DB 연결 정보 (PostgreSQL 호스트/포트/계정)</span></span></div>
+    <div class="code-line"><span class="code-content">├── application.rb <span class="code-comment"># Rails 앱 전체 설정 (타임존, 언어 등)</span></span></div>
+    <div class="code-line"><span class="code-content"></span></div>
+    <div class="code-line"><span class="code-content"><span class="code-highlight">config/environments/</span> <span class="code-comment"># 환경별 설정 폴더 (개발/운영/테스트)</span></span></div>
+    <div class="code-line"><span class="code-content">└── development.rb <span class="code-comment"># 개발 환경 설정 (에러표시, 캐시, 로그 등)</span></span></div>
+    <div class="code-line"><span class="code-content"></span></div>
+    <div class="code-line"><span class="code-content"><span class="code-highlight">루트 파일</span> <span class="code-comment"># 프로젝트 최상위 파일들</span></span></div>
+    <div class="code-line"><span class="code-content">├── Gemfile <span class="code-comment"># 사용할 Ruby 라이브러리 목록</span></span></div>
+    <div class="code-line"><span class="code-content">├── Gemfile.lock <span class="code-comment"># 설치된 라이브러리 버전 고정</span></span></div>
+    <div class="code-line"><span class="code-content">└── .env <span class="code-comment"># 환경변수 저장 (DB 비밀번호 등 민감정보)</span></span></div>
+  </div>
+</div>
+
+<%# 페이지 전용 JavaScript (시계) %>
+<script>
+  function updateClock() {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    document.getElementById('date').textContent = `${year}-${month}-${day}`;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
